@@ -50,13 +50,30 @@ class ArtigoPDF(FPDF):
         self.set_auto_page_break(auto=True, margin=20)
 
     def _setup_fonts(self):
-        """Configura fontes Times New Roman com caminho absoluto (TTF completo)."""
-        fonts_dir = 'C:/Windows/Fonts'
+        """Configura Times New Roman (TTF) procurando a fonte no sistema operacional."""
+        candidates = [
+            # Windows
+            ('C:/Windows/Fonts', 'times.ttf', 'timesbd.ttf', 'timesi.ttf', 'timesbi.ttf'),
+            # macOS
+            ('/System/Library/Fonts/Supplemental', 'Times New Roman.ttf', 'Times New Roman Bold.ttf',
+             'Times New Roman Italic.ttf', 'Times New Roman Bold Italic.ttf'),
+            # Linux (pacote ttf-mscorefonts-installer)
+            ('/usr/share/fonts/truetype/msttcorefonts', 'Times_New_Roman.ttf', 'Times_New_Roman_Bold.ttf',
+             'Times_New_Roman_Italic.ttf', 'Times_New_Roman_Bold_Italic.ttf'),
+        ]
+        custom_dir = os.getenv('ARTICLE_FONTS_DIR')
+        if custom_dir:
+            candidates.insert(0, (custom_dir, 'times.ttf', 'timesbd.ttf', 'timesi.ttf', 'timesbi.ttf'))
+        for fonts_dir, regular, bold, italic, bold_italic in candidates:
+            if os.path.exists(os.path.join(fonts_dir, regular)):
+                break
+        else:
+            raise FileNotFoundError('Times New Roman nao encontrada; defina ARTICLE_FONTS_DIR.')
         # Usar familia 'tnr' para evitar conflito com core fonts 'times'
-        self.add_font('tnr', '', f'{fonts_dir}/times.ttf')
-        self.add_font('tnr', 'B', f'{fonts_dir}/timesbd.ttf')
-        self.add_font('tnr', 'I', f'{fonts_dir}/timesi.ttf')
-        self.add_font('tnr', 'BI', f'{fonts_dir}/timesbi.ttf')
+        self.add_font('tnr', '', os.path.join(fonts_dir, regular))
+        self.add_font('tnr', 'B', os.path.join(fonts_dir, bold))
+        self.add_font('tnr', 'I', os.path.join(fonts_dir, italic))
+        self.add_font('tnr', 'BI', os.path.join(fonts_dir, bold_italic))
         self.set_font('tnr', '', 12)
 
     def header(self):
