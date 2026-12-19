@@ -127,7 +127,7 @@ O artigo em PDF cita outros valores de tempo e armazenamento (31,35 ms e 247,64 
 
 ## Autor
 
-**Eduardo Lázaro Roesler de Oliveira**: [GitHub](https://github.com/EduardoLazaroo) · [LinkedIn](https://www.linkedin.com/in/eduardo-lazaro666/)
+**Eduardo Lázaro Roesler de Oliveira**: [GitHub](https://github.com/EduardoLazaroo) · [LinkedIn](https://www.linkedin.com/in/eduardo-lazaroo/)
 
 ## Licença
 
