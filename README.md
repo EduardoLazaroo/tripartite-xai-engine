@@ -1,5 +1,7 @@
 # Tripartite XAI Engine
 
+![Tripartite XAI Engine](docs/thumbnail.webp)
+
 Persistência híbrida (MySQL + Qdrant + MinIO) para evidências de explicabilidade em visão computacional, com o artigo acadêmico, o pipeline ResNet50/Grad-CAM e a suíte de validação em um só repositório.
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
